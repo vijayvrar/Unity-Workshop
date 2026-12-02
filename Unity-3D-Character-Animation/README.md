@@ -5,6 +5,8 @@ A hands-on Unity 3D exercise demonstrating custom humanoid character animation, 
 ## Project Overview
 
 In this exercise, we import a custom 3D character from Mixamo and configure Idle and Walking animations in Unity 6.3 LTS.
+<img width="955" height="555" alt="image" src="https://github.com/user-attachments/assets/a06db632-778e-4a7c-8beb-000e291883cd" />
+
 
 ### Features
 
