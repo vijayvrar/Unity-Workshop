@@ -1,6 +1,6 @@
 # Unity 2D Platformer – VIT Workshop
 
-A beginner-friendly Unity 2D platformer exercise prepared for the VIT faculty workshop.
+A beginner-friendly Unity 2D platformer exercise.
 
 ## What you will build
 
