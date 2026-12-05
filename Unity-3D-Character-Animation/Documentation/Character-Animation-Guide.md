@@ -1,4 +1,4 @@
-# Unity 3D Custom Character Animation – Step-by-Step Guide
+# Unity 3D Custom Character Animation: Step-by-Step Guide
 
 ## 1. Introduction
 
