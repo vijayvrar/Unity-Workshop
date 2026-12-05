@@ -2,136 +2,217 @@
 
 ## 1. Introduction
 
-In this exercise, we create a basic animated 3D character using Unity 6.3 LTS and Adobe Mixamo.
+In this exercise, we create a basic animated 3D character using **Unity 6.3 LTS** and **Adobe Mixamo**.
 
-We will configure two animations:
+We will:
+- Import a Mixamo character.
+- Configure Idle and Walking animations.
+- Create an Animator Controller.
+- Add keyboard movement using C#.
+- Set up a camera view.
+- Add a Cube obstacle and use a Character Controller for collision.
 
-- Idle
-- Walking
+## 2. Download Files from Mixamo
 
-We will then connect them using an Animator Controller and implement keyboard-based movement using C#.
+Visit [Adobe Mixamo](https://www.mixamo.com/) and sign in.
 
-## 2. Download Character Animations
+Download three FBX files using the **same character**:
 
-1. Visit [Adobe Mixamo](https://www.mixamo.com/).
-2. Select a humanoid character.
-3. Download the character with skin using FBX format.
-4. Download the Idle animation with skin.
-5. Download the Walking animation with skin.
+1. **Character** – choose **With Skin**.
+2. **Idle** animation – choose **Without Skin**.
+3. **Walking** animation – choose **Without Skin**.
 
-For this exercise, we use two FBX files:
+For the animation downloads, use:
+- Format: FBX
+- Frames Per Second: 30
+- Keyframe Reduction: None
 
-- Idle.fbx
-- Walking.fbx
+Your files should be similar to:
+
+```text
+Character_Animation/
+├── Character.fbx
+├── Idle.fbx
+└── Walking.fbx
+```
 
 ## 3. Import Assets into Unity
 
 1. Open your Unity 3D project.
-2. Navigate to `Assets/Models/Character_Animation`.
-3. Import both FBX files.
-4. Verify that both models appear in the Project window.
+2. Create a folder named `Assets/Character_Animation`.
+3. Copy the three FBX files into this folder.
+4. Wait for Unity to finish importing.
 
-## 4. Configure the Idle Avatar
+## 4. Configure the Character Avatar
 
-1. Select `Idle.fbx`.
-2. Open the Rig tab in Inspector.
-3. Set Animation Type to Humanoid.
-4. Set Avatar Definition to Create From This Model.
-5. Click Apply.
-6. Verify the Humanoid Avatar mapping.
+1. Select `Character.fbx`.
+2. Open the **Rig** tab in the Inspector.
+3. Set **Animation Type** to `Humanoid`.
+4. Set **Avatar Definition** to `Create From This Model`.
+5. Click **Apply**.
+6. Confirm that the Avatar mapping is valid.
 
-## 5. Configure the Walking Avatar
+## 5. Configure the Animation Avatars
 
-1. Select `Walking.fbx`.
-2. Open the Rig tab.
-3. Set Animation Type to Humanoid.
-4. Set Avatar Definition to Copy From Other Avatar.
-5. Select the Idle Avatar as the source.
-6. Click Apply.
+Repeat these steps for both `Idle.fbx` and `Walking.fbx`:
 
-Both animations now use the same Humanoid Avatar.
+1. Select the FBX file.
+2. Open the **Rig** tab.
+3. Set **Animation Type** to `Humanoid`.
+4. Set **Avatar Definition** to `Copy From Other Avatar`.
+5. Select the Avatar created from `Character.fbx`.
+6. Click **Apply**.
+
+Both animation files should now use the character's Avatar.
 
 ## 6. Extract Materials and Textures
 
-If the character appears without its intended textures:
+If the character does not display its original colours:
 
-1. Select the FBX asset.
-2. Open the Materials tab.
-3. Extract Textures.
-4. Extract Materials.
-5. Check the material assignments in the Skinned Mesh Renderer.
+1. Select `Character.fbx`.
+2. Open the **Materials** tab.
+3. Use **Extract Textures** and choose a `Textures` folder.
+4. Use **Extract Materials** and choose a `Materials` folder.
+5. Check the material assignments on the character.
 
-The character materials should be assigned correctly.
+Drag the character into the Scene and confirm that its materials and textures appear correctly.
 
-## 7. Create the Animator Controller
+## 7. Adjust Scene Lighting
+
+If the character looks too dark, select **Directional Light** and try:
+
+| Setting | Value |
+|---|---:|
+| Rotation X | 50 |
+| Rotation Y | -30 |
+| Rotation Z | 0 |
+| Intensity | 1.5 |
+
+In **Window → Rendering → Lighting**, under Environment, try:
+- Source: Skybox
+- Intensity Multiplier: 1.2
+
+These are starting values. Adjust them if your scene looks different.
+
+## 8. Create the Animator Controller
 
 1. In the Project window, right-click an empty area.
-2. Select Create → Animator Controller.
-3. Name it `VIT_Character_Controller`.
-4. Double-click the controller to open the Animator window.
+2. Select **Create → Animator Controller**.
+3. Name it `Character_Animator`.
+4. Double-click it to open the Animator window.
 5. Drag the Idle and Walking animation clips into the Animator window.
-6. Set Idle as the default state.
+6. Set **Idle** as the default state.
 
-## 8. Create Animator Parameters
+## 9. Create the Animator Parameter
 
-1. Open the Parameters tab in the Animator window.
-2. Click the + button.
-3. Select Bool.
-4. Name the parameter `IsWalking`.
+1. In the Animator window, open **Parameters**.
+2. Click the `+` button.
+3. Select **Bool**.
+4. Name it `IsWalking`.
 
-## 9. Configure Animation Transitions
+## 10. Configure Animation Transitions
 
 ### Idle to Walking
 
-1. Right-click Idle.
-2. Select Make Transition.
-3. Click Walking.
+1. Right-click **Idle**.
+2. Select **Make Transition**.
+3. Click **Walking**.
 4. Select the transition arrow.
-5. Disable Has Exit Time.
+5. Turn **Has Exit Time** off.
 6. Add the condition `IsWalking = true`.
 
 ### Walking to Idle
 
-1. Right-click Walking.
-2. Select Make Transition.
-3. Click Idle.
+1. Right-click **Walking**.
+2. Select **Make Transition**.
+3. Click **Idle**.
 4. Select the transition arrow.
-5. Disable Has Exit Time.
+5. Turn **Has Exit Time** off.
 6. Add the condition `IsWalking = false`.
 
-## 10. Configure Animation Looping
+## 11. Enable Walking Loop
 
-1. Select the Walking FBX asset.
-2. Open the Animation tab.
+1. Select `Walking.fbx`.
+2. Open the **Animation** tab.
 3. Select the Walking clip.
-4. Enable Loop Time.
-5. Apply the changes.
+4. Enable **Loop Time**.
+5. Click **Apply**.
 
-## 11. Test Animations
+## 12. Set Up the Character
 
-1. Drag the character into the Scene.
-2. Select the character.
-3. Add an Animator component if one is not already present.
-4. Assign `VIT_Character_Controller`.
-5. Disable Apply Root Motion.
-6. Press Play.
-7. Open the Animator window.
-8. Toggle `IsWalking` to test the animation transitions.
+1. Drag `Character.fbx` into the Scene.
+2. Select the character GameObject.
+3. In its **Animator** component:
+   - Assign `Character_Animator` to Controller.
+   - Confirm the Avatar is the one from `Character.fbx`.
+   - Turn **Apply Root Motion** off.
+4. Press Play and test the Animator by toggling `IsWalking`.
 
 Expected result:
+- Idle plays when `IsWalking` is false.
+- Walking plays when `IsWalking` is true.
 
-- Idle plays when IsWalking is false.
-- Walking plays when IsWalking is true.
+## 13. Set Up the Camera
 
-## 12. Implement Keyboard Movement
+The character model may include its own camera objects.
 
-Create a C# script named `CharacterMovement.cs`.
+1. Expand the character GameObject in the Hierarchy.
+2. If a child camera such as `bottom` takes over the Game view, disable that child camera GameObject.
+3. Use the scene's **Main Camera** for the exercise.
+4. Position the Main Camera so the character is clearly visible in the Game view.
 
-Attach it to the character GameObject.
+## 14. Add Keyboard Movement
 
-The script reads keyboard input using Unity's legacy Input Manager and updates the Animator Boolean parameter.
+Create a C# script named `CharacterMovement.cs` and attach it to the character GameObject.
 
-See `Assets/Scripts/CharacterMovement.cs` for the complete implementation.
+Use this script:
+
+```csharp
+using UnityEngine;
+
+public class CharacterMovement : MonoBehaviour
+{
+    public float speed = 2f;
+    public float gravity = -9.81f;
+
+    private Animator animator;
+    private CharacterController controller;
+    private float verticalVelocity;
+
+    void Start()
+    {
+        animator = GetComponent<Animator>();
+        controller = GetComponent<CharacterController>();
+    }
+
+    void Update()
+    {
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
+        Vector3 movement = new Vector3(horizontal, 0f, vertical);
+        bool isMoving = movement.magnitude > 0.1f;
+
+        animator.SetBool("IsWalking", isMoving);
+
+        if (isMoving)
+        {
+            movement.Normalize();
+            transform.rotation = Quaternion.LookRotation(movement);
+        }
+
+        if (controller.isGrounded && verticalVelocity < 0)
+            verticalVelocity = -2f;
+
+        verticalVelocity += gravity * Time.deltaTime;
+
+        Vector3 velocity = movement * speed;
+        velocity.y = verticalVelocity;
+
+        controller.Move(velocity * Time.deltaTime);
+    }
+}
+```
 
 ### Keyboard Controls
 
@@ -142,79 +223,90 @@ See `Assets/Scripts/CharacterMovement.cs` for the complete implementation.
 | A | Left |
 | D | Right |
 
-The character rotates towards its movement direction and returns to Idle when no movement key is pressed.
+The character turns towards its movement direction and returns to Idle when no movement key is pressed.
 
-## 13. Configure Unity Input Handling
+Adjust the **Speed** value in the Character Movement component to suit your character and scene.
 
-The movement script uses `Input.GetAxis()`.
+## 15. Configure Unity Input Handling
 
-If Unity reports an InvalidOperationException related to input handling:
+The script uses `Input.GetAxis()`.
 
-1. Open Edit → Project Settings.
-2. Select Player.
-3. Expand Other Settings → Configuration.
-4. Set Active Input Handling to Both.
+If Unity reports an input handling error:
+
+1. Open **Edit → Project Settings**.
+2. Select **Player**.
+3. Expand **Other Settings → Configuration**.
+4. Set **Active Input Handling** to `Both`.
 5. Restart Unity.
 
-## 14. Adjust Character Movement Speed
+## 16. Add an Obstacle and Collision
 
-The movement speed is controlled by the `speed` variable in CharacterMovement.cs.
+### Add a Cube
 
-For our demonstration, we used:
+1. In the Hierarchy, right-click an empty area.
+2. Select **3D Object → Cube**.
+3. Rename it `Obstacle_Cube`.
+4. Position it in front of the character.
+5. Make sure its **Box Collider** is enabled and **Is Trigger** is off.
 
-`speed = 0.8f`
+### Add a Character Controller
 
-Adjust this value to better match the walking animation and reduce visible foot sliding.
+Select the character GameObject:
 
-## 15. Scene Environment
+1. Remove any **Rigidbody** component added during earlier testing.
+2. Remove any separate **Capsule Collider** component added during earlier testing.
+3. Add a **Character Controller** component.
+4. Set these starting values:
 
-Our demonstration scene includes:
+| Setting | Value |
+|---|---:|
+| Center Y | 0.9 |
+| Radius | 0.3 |
+| Height | 1.8 |
+| Slope Limit | 45 |
+| Step Offset | 0.3 |
 
+The Character Controller handles movement collision with the Cube. The Cube's Box Collider must remain enabled.
+
+## 17. Scene Environment
+
+The demonstration scene includes:
 - A Plane for the ground.
-- A Cube as a visual obstacle.
-- A Directional Light.
-- A custom ground material.
 - A humanoid character.
+- A Cube obstacle.
+- A Directional Light.
+- Character materials and textures.
+- A Main Camera.
 
-The Directional Light and Environment Lighting settings can be adjusted to improve character visibility.
+Make sure the character starts above the ground and the camera shows the character clearly.
 
-## 16. Known Limitations
+## 18. Completion Checklist
 
-The current exercise focuses on basic character animation and movement.
-
-The following features are not implemented:
-
-- Collision detection with obstacles.
-- Camera-relative movement.
-- Jumping and running.
-- Advanced animation blending.
-- Third-person camera follow.
-
-The current movement script uses direct Transform movement, so the character can pass through objects.
-
-## 17. Completion Checklist
-
-- [ ] Imported custom humanoid character.
-- [ ] Configured Idle Humanoid Avatar.
-- [ ] Reused Idle Avatar for Walking.
-- [ ] Extracted and assigned materials.
-- [ ] Created Animator Controller.
+- [ ] Downloaded one Mixamo character with skin.
+- [ ] Downloaded Idle and Walking animations without skin.
+- [ ] Imported all three FBX files.
+- [ ] Configured the character Humanoid Avatar.
+- [ ] Set both animation FBX files to copy the character Avatar.
+- [ ] Extracted and checked materials and textures.
+- [ ] Adjusted lighting if required.
+- [ ] Created the Animator Controller.
 - [ ] Added Idle and Walking states.
-- [ ] Created IsWalking Boolean parameter.
-- [ ] Configured animation transitions.
+- [ ] Created the `IsWalking` Boolean parameter.
+- [ ] Configured both animation transitions.
 - [ ] Enabled Walking Loop Time.
-- [ ] Tested animation transitions.
-- [ ] Implemented W, A, S and D movement.
-- [ ] Tested character rotation and Idle behaviour.
+- [ ] Tested Idle and Walking animations.
+- [ ] Added keyboard movement.
+- [ ] Configured the Main Camera.
+- [ ] Added a Cube obstacle.
+- [ ] Added a Character Controller and tested collision.
 
-## 18. Future Enhancements
+## 19. Future Enhancements
 
 Possible next exercises:
-
-1. Add a Character Controller for collision detection.
-2. Implement camera-relative movement.
-3. Add Run and Jump animations.
-4. Create a third-person camera.
+1. Improve animation speed matching to reduce foot sliding.
+2. Add Run and Jump animations.
+3. Implement camera-relative movement.
+4. Create a third-person camera follow.
 5. Integrate the character into an Industrial Digital Twin scene.
 
 ---
