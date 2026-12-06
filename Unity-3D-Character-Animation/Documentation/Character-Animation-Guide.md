@@ -168,6 +168,7 @@ Create a C# script named `CharacterMovement.cs` and attach it to the character G
 Use this script:
 
 ```csharp
+
 using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour
@@ -212,6 +213,7 @@ public class CharacterMovement : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 }
+
 ```
 
 ### Keyboard Controls
