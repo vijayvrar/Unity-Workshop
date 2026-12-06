@@ -54,16 +54,45 @@ Character_Animation/
 
 ## 5. Configure the Animation Avatars
 
-Repeat these steps for both `Idle.fbx` and `Walking.fbx`:
+First, configure `Idle.fbx`:
 
-1. Select the FBX file.
+1. Select `Idle.fbx`.
 2. Open the **Rig** tab.
 3. Set **Animation Type** to `Humanoid`.
 4. Set **Avatar Definition** to `Copy From Other Avatar`.
 5. Select the Avatar created from `Character.fbx`.
 6. Click **Apply**.
 
-Both animation files should now use the character's Avatar.
+Next, configure `Walking.fbx`:
+
+1. Select `Walking.fbx`.
+2. Open the **Rig** tab.
+3. Set **Animation Type** to `Humanoid`.
+4. Initially, try **Avatar Definition** → `Copy From Other Avatar`.
+5. Select the Avatar created from `Character.fbx`.
+6. Click **Apply**.
+
+**Important – Walking Avatar troubleshooting:**
+
+If Unity reports an error similar to:
+
+`Transform 'mixamorig1:Hips' for human bone 'Hips' not found`
+
+the Walking FBX may have a different bone hierarchy.
+
+In that case:
+
+1. Select `Walking.fbx`.
+2. Change **Avatar Definition** to `Create From This Model`.
+3. Click **Apply**.
+4. Open the Rig tab and confirm the Avatar mapping is valid.
+
+The tested configuration was:
+- Character FBX: `Create From This Model`.
+- Idle FBX: `Copy From Other Avatar`.
+- Walking FBX: `Create From This Model` if copying produces the Hips error.
+
+The Character GameObject should continue using the Avatar from `Character.fbx`.
 
 ## 6. Extract Materials and Textures
 
@@ -161,14 +190,35 @@ The character model may include its own camera objects.
 3. Use the scene's **Main Camera** for the exercise.
 4. Position the Main Camera so the character is clearly visible in the Game view.
 
-## 14. Add Keyboard Movement
+## 14. Add a Character Controller
+
+Before adding the movement script, configure the Character Controller.
+
+1. Select the character GameObject in the Hierarchy.
+2. Remove any **Rigidbody** component added during earlier testing.
+3. Remove any separate **Capsule Collider** component added during earlier testing.
+4. In the Inspector, click **Add Component**.
+5. Search for `Character Controller` and add it.
+
+Set these starting values:
+
+| Setting | Value |
+|---|---:|
+| Center Y | 0.9 |
+| Radius | 0.3 |
+| Height | 1.8 |
+| Slope Limit | 45 |
+| Step Offset | 0.3 |
+
+Make sure the Character Controller is attached to the same GameObject as the Animator and the movement script.
+
+## 15. Add Keyboard Movement
 
 Create a C# script named `CharacterMovement.cs` and attach it to the character GameObject.
 
 Use this script:
 
 ```csharp
-
 using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour
@@ -213,7 +263,6 @@ public class CharacterMovement : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
     }
 }
-
 ```
 
 ### Keyboard Controls
@@ -229,9 +278,11 @@ The character turns towards its movement direction and returns to Idle when no m
 
 Adjust the **Speed** value in the Character Movement component to suit your character and scene.
 
-## 15. Configure Unity Input Handling
+**Important:** The script uses `GetComponent<CharacterController>()` to retrieve the Character Controller. Make sure the component is attached to the same GameObject.
 
-The script uses `Input.GetAxis()`.
+## 16. Configure Unity Input Handling
+
+The script uses `Input.GetAxis()` from Unity's legacy Input Manager.
 
 If Unity reports an input handling error:
 
@@ -241,7 +292,7 @@ If Unity reports an input handling error:
 4. Set **Active Input Handling** to `Both`.
 5. Restart Unity.
 
-## 16. Add an Obstacle and Collision
+## 17. Add an Obstacle and Test Collision
 
 ### Add a Cube
 
@@ -251,26 +302,16 @@ If Unity reports an input handling error:
 4. Position it in front of the character.
 5. Make sure its **Box Collider** is enabled and **Is Trigger** is off.
 
-### Add a Character Controller
+### Test Collision
 
-Select the character GameObject:
-
-1. Remove any **Rigidbody** component added during earlier testing.
-2. Remove any separate **Capsule Collider** component added during earlier testing.
-3. Add a **Character Controller** component.
-4. Set these starting values:
-
-| Setting | Value |
-|---|---:|
-| Center Y | 0.9 |
-| Radius | 0.3 |
-| Height | 1.8 |
-| Slope Limit | 45 |
-| Step Offset | 0.3 |
+1. Press Play.
+2. Use W, A, S and D to move the character.
+3. Move the character towards the Cube.
+4. Confirm that the Character Controller prevents the character from passing through the obstacle.
 
 The Character Controller handles movement collision with the Cube. The Cube's Box Collider must remain enabled.
 
-## 17. Scene Environment
+## 18. Scene Environment
 
 The demonstration scene includes:
 - A Plane for the ground.
@@ -282,13 +323,14 @@ The demonstration scene includes:
 
 Make sure the character starts above the ground and the camera shows the character clearly.
 
-## 18. Completion Checklist
+## 19. Completion Checklist
 
 - [ ] Downloaded one Mixamo character with skin.
 - [ ] Downloaded Idle and Walking animations without skin.
 - [ ] Imported all three FBX files.
 - [ ] Configured the character Humanoid Avatar.
-- [ ] Set both animation FBX files to copy the character Avatar.
+- [ ] Configured the Idle animation Avatar.
+- [ ] Configured the Walking animation Avatar and resolved any bone hierarchy error.
 - [ ] Extracted and checked materials and textures.
 - [ ] Adjusted lighting if required.
 - [ ] Created the Animator Controller.
@@ -297,14 +339,17 @@ Make sure the character starts above the ground and the camera shows the charact
 - [ ] Configured both animation transitions.
 - [ ] Enabled Walking Loop Time.
 - [ ] Tested Idle and Walking animations.
-- [ ] Added keyboard movement.
 - [ ] Configured the Main Camera.
+- [ ] Added a Character Controller.
+- [ ] Added keyboard movement.
+- [ ] Configured Unity Input Handling if required.
 - [ ] Added a Cube obstacle.
-- [ ] Added a Character Controller and tested collision.
+- [ ] Tested character collision with the Cube.
 
-## 19. Future Enhancements
+## 20. Future Enhancements
 
 Possible next exercises:
+
 1. Improve animation speed matching to reduce foot sliding.
 2. Add Run and Jump animations.
 3. Implement camera-relative movement.
