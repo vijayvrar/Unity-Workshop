@@ -33,9 +33,9 @@ In this exercise, we import a custom 3D character from Mixamo and configure Idle
 
 1. Create a new Unity 3D project.
 2. Import the custom humanoid character FBX files.
-3. Configure the Idle and Walking animations as Humanoid.
-4. Set up the Animator Controller with Idle and Walking states.
-5. Configure the `IsWalking` Boolean parameter and transitions.
+3. Configure the Idle and Walking animations as Humanoid. For the extended version, also import and configure the Running animation.
+4. Set up the Animator Controller with Idle and Walking states; add the Running state for the extended version.
+5. Configure the `IsWalking` Boolean parameter and transitions. For the extended version, also add `IsRunning` and its transitions.
 6. Choose **one** movement script version from the options below and attach it to the character.
 7. Add a Character Controller to the character. A sample setup used Height = 2, Center Y = 1 and Radius = 0.3; adjust these values to fit your model.
 8. Configure Active Input Handling as Both if using the legacy Input Manager.
