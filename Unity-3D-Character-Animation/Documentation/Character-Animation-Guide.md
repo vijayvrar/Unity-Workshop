@@ -198,13 +198,6 @@ When using the Run version, the script sets `IsWalking` to true only while movin
 
 ## 12. Set Up the Character
 
-
-1. Select `Walking.fbx`.
-2. Open the **Animation** tab.
-3. Select the Walking clip.
-4. Enable **Loop Time**.
-5. Click **Apply**.
-
 1. Drag `Character.fbx` into the Scene.
 2. Select the character GameObject.
 3. In its **Animator** component:
@@ -216,6 +209,7 @@ When using the Run version, the script sets `IsWalking` to true only while movin
 Expected result:
 - Idle plays when `IsWalking` is false.
 - Walking plays when `IsWalking` is true.
+- If the optional Run state is configured, Running plays when `IsRunning` is true.
 
 ## 13. Set Up the Camera
 
