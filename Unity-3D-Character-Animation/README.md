@@ -4,7 +4,7 @@ A hands-on Unity 3D exercise demonstrating custom humanoid character animation, 
 
 ## Project Overview
 
-In this exercise, we import a custom 3D character from Mixamo and configure Idle and Walking animations in Unity 6.3 LTS.
+In this exercise, we import a custom 3D character from Mixamo and configure Idle, Walking and (in the extended version) Running animations in Unity 6.3 LTS.
 
 <img width="955" height="555" alt="image" src="https://github.com/user-attachments/assets/a06db632-778e-4a7c-8beb-000e291883cd" />
 
@@ -12,7 +12,8 @@ In this exercise, we import a custom 3D character from Mixamo and configure Idle
 
 - Custom humanoid character import
 - Humanoid Avatar configuration
-- Idle and Walking animations
+- Idle and Walking animations (basic version)
+- Optional Running animation with Shift-key control
 - Animator Controller with Boolean transitions
 - W, A, S and D keyboard movement
 - Character rotation based on movement
@@ -35,9 +36,24 @@ In this exercise, we import a custom 3D character from Mixamo and configure Idle
 3. Configure the Idle and Walking animations as Humanoid.
 4. Set up the Animator Controller with Idle and Walking states.
 5. Configure the `IsWalking` Boolean parameter and transitions.
-6. Attach the `CharacterMovement.cs` script to the character.
+6. Choose **one** movement script version from the options below and attach it to the character.
 7. Add a Character Controller to the character. A sample setup used Height = 2, Center Y = 1 and Radius = 0.3; adjust these values to fit your model.
 8. Configure Active Input Handling as Both if using the legacy Input Manager.
+
+## Character Movement Script Versions
+
+Use only **one** of these scripts on the character:
+
+| Version | File | Behaviour |
+|---|---|---|
+| Basic: Idle + Walk | `CharacterMovement.cs` in this folder | WASD movement with Idle and Walking animations |
+| Extended: Idle + Walk + Run | `Run-Version/CharacterMovement.cs` | Hold Left Shift or Right Shift with WASD to run |
+
+The Run version uses the `RunVersion` C# namespace so both files can be kept in this repository without a duplicate-class conflict. The class in each file is named `CharacterMovement`.
+
+For the Run version, also configure the Animator with the Boolean parameters `IsWalking` and `IsRunning`, and create the Idle, Walking and Running transitions described in the step-by-step guide. Set the Run speed in the Inspector; the script starts with Walk Speed = 2 and Run Speed = 4.
+
+Do not attach both movement scripts to the same character. Choose the version that matches the lesson you are following.
 
 ## Third-Person Camera Setup
 
@@ -72,7 +88,7 @@ Adjust the offset and smooth speed to suit your character and scene.
 | A | Left |
 | D | Right |
 
-The character returns to Idle when movement stops.
+The character returns to Idle when movement stops. In the basic version, WASD plays Walking. In the extended version, hold Shift + WASD to play Running; release Shift while moving to return to Walking.
 
 ## Learning Outcomes
 
@@ -81,6 +97,7 @@ The character returns to Idle when movement stops.
 - Configuring animation clips
 - Creating Animator Controllers
 - Implementing keyboard-based character movement
+- Implementing Walk and Run speed control with Animator parameters
 - Using Character Controller for collision handling
 - Creating a simple third-person camera follow
 
