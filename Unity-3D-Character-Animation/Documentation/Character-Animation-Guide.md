@@ -9,7 +9,7 @@ We will:
 - Configure Idle and Walking animations.
 - Create an Animator Controller.
 - Add keyboard movement using C#.
-- Set up a camera view.
+- Set up a third-person camera that follows the character.
 - Add a Cube obstacle and use a Character Controller for collision.
 
 ## 2. Download Files from Mixamo
@@ -188,7 +188,73 @@ The character model may include its own camera objects.
 1. Expand the character GameObject in the Hierarchy.
 2. If a child camera such as `bottom` takes over the Game view, disable that child camera GameObject.
 3. Use the scene's **Main Camera** for the exercise.
-4. Position the Main Camera so the character is clearly visible in the Game view.
+4. Keep the Main Camera as a separate GameObject in the Hierarchy; do not make it a child of the character.
+
+### 13.1 Add a Third-Person Camera Follow
+
+We will use a small C# script to make the Main Camera smoothly follow the character.
+
+#### Create the camera script
+
+1. In the Project window, open your Scripts folder (or create one under `Assets`).
+2. Right-click and select **Create → C# Script**.
+3. Name the script `ThirdPersonCamera`.
+4. Open it and replace its contents with:
+
+```csharp
+using UnityEngine;
+
+public class ThirdPersonCamera : MonoBehaviour
+{
+    public Transform target;
+    public Vector3 offset = new Vector3(0f, 3f, -5f);
+    public float smoothSpeed = 5f;
+
+    void LateUpdate()
+    {
+        if (target == null)
+            return;
+
+        Vector3 desiredPosition = target.position + offset;
+
+        transform.position = Vector3.Lerp(
+            transform.position,
+            desiredPosition,
+            smoothSpeed * Time.deltaTime
+        );
+
+        transform.LookAt(target.position + Vector3.up * 1.5f);
+    }
+}
+```
+
+#### Attach and configure the script
+
+1. Select **Main Camera** in the Hierarchy.
+2. Click **Add Component** and add `ThirdPersonCamera`.
+3. Drag the character GameObject from the Hierarchy into the script's **Target** field.
+4. Set the following starting values in the Inspector:
+
+| Setting | Value |
+|---|---:|
+| Offset X | 0 |
+| Offset Y | 3 |
+| Offset Z | -5 |
+| Smooth Speed | 5 |
+| Look-at height | 1.5 (set in the script) |
+
+5. Press Play and move the character using W, A, S and D.
+6. Confirm that the camera smoothly follows the character and keeps looking towards its upper body.
+
+#### How it works
+
+- `target` is the character Transform assigned in the Inspector.
+- `offset` sets the camera's position relative to the character's position.
+- `LateUpdate()` moves the camera after the character's regular Update logic.
+- `Vector3.Lerp()` smooths the camera movement.
+- `LookAt()` makes the camera look towards a point 1.5 units above the character's position.
+
+**Important:** This is a basic fixed-offset follow camera. It does not include mouse-controlled camera orbit or camera-relative character movement. Adjust the offset and look-at height if your character model has a different scale.
 
 ## 14. Add a Character Controller
 
@@ -200,17 +266,17 @@ Before adding the movement script, configure the Character Controller.
 4. In the Inspector, click **Add Component**.
 5. Search for `Character Controller` and add it.
 
-Set these starting values:
+Use these tested starting values:
 
 | Setting | Value |
 |---|---:|
-| Center Y | 0.9 |
+| Center Y | 1 |
 | Radius | 0.3 |
-| Height | 1.8 |
+| Height | 2 |
 | Slope Limit | 45 |
 | Step Offset | 0.3 |
 
-Make sure the Character Controller is attached to the same GameObject as the Animator and the movement script.
+Make sure the Character Controller is attached to the same GameObject as the Animator and the movement script. These values worked with the character used in this exercise; adjust them if your model has a different scale.
 
 ## 15. Add Keyboard Movement
 
@@ -319,7 +385,7 @@ The demonstration scene includes:
 - A Cube obstacle.
 - A Directional Light.
 - Character materials and textures.
-- A Main Camera.
+- A Main Camera with the ThirdPersonCamera follow script.
 
 Make sure the character starts above the ground and the camera shows the character clearly.
 
@@ -339,8 +405,11 @@ Make sure the character starts above the ground and the camera shows the charact
 - [ ] Configured both animation transitions.
 - [ ] Enabled Walking Loop Time.
 - [ ] Tested Idle and Walking animations.
-- [ ] Configured the Main Camera.
-- [ ] Added a Character Controller.
+- [ ] Disabled the character's child camera if it took over the Game view.
+- [ ] Added the ThirdPersonCamera script to Main Camera.
+- [ ] Assigned the character to the camera script's Target field.
+- [ ] Tested smooth third-person camera follow.
+- [ ] Added a Character Controller with the tested dimensions.
 - [ ] Added keyboard movement.
 - [ ] Configured Unity Input Handling if required.
 - [ ] Added a Cube obstacle.
@@ -353,7 +422,7 @@ Possible next exercises:
 1. Improve animation speed matching to reduce foot sliding.
 2. Add Run and Jump animations.
 3. Implement camera-relative movement.
-4. Create a third-person camera follow.
+4. Add mouse-controlled camera orbit.
 5. Integrate the character into an Industrial Digital Twin scene.
 
 ---
