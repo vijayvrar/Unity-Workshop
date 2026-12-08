@@ -7,6 +7,7 @@ In this exercise, we create a basic animated 3D character using **Unity 6.3 LTS*
 We will:
 - Import a Mixamo character.
 - Configure Idle and Walking animations.
+- Optionally add a Running animation and Shift-based running.
 - Create an Animator Controller.
 - Add keyboard movement using C#.
 - Set up a third-person camera that follows the character.
@@ -167,7 +168,42 @@ These are starting values. Adjust them if your scene looks different.
 4. Enable **Loop Time**.
 5. Click **Apply**.
 
+### Optional: Add a Run Animation
+
+To use the extended movement script with running:
+
+1. Open [Adobe Mixamo](https://www.mixamo.com/) and select the same character used for Idle and Walking.
+2. Search for a **Running** animation.
+3. Download it with **Without Skin**, FBX, 30 FPS and Keyframe Reduction set to None.
+4. Import the FBX into your Unity project.
+5. Select the Running FBX and open its **Rig** tab.
+6. Set Animation Type to `Humanoid`.
+7. Try Avatar Definition `Copy From Other Avatar` and select the Avatar from the Character FBX. If Unity reports a bone mapping error, use `Create From This Model`, click Apply and confirm the Avatar mapping is valid.
+8. Open the **Animation** tab, enable **Loop Time** for the Running clip and click **Apply**.
+9. Drag the Running clip into the `Character_Animator` Animator Controller to create a Running state.
+10. Add a **Bool** parameter named `IsRunning`.
+
+Keep the existing `IsWalking` Bool parameter. Configure these transitions, with **Has Exit Time** disabled and Transition Duration set to approximately `0.1`:
+
+| From | To | Conditions |
+|---|---|---|
+| Idle | Walking | `IsWalking = true`, `IsRunning = false` |
+| Idle | Running | `IsRunning = true` |
+| Walking | Idle | `IsWalking = false` |
+| Walking | Running | `IsRunning = true` |
+| Running | Walking | `IsRunning = false`, `IsWalking = true` |
+| Running | Idle | `IsRunning = false`, `IsWalking = false` |
+
+When using the Run version, the script sets `IsWalking` to true only while moving without Shift, and sets `IsRunning` to true while moving with Left Shift or Right Shift.
+
 ## 12. Set Up the Character
+
+
+1. Select `Walking.fbx`.
+2. Open the **Animation** tab.
+3. Select the Walking clip.
+4. Enable **Loop Time**.
+5. Click **Apply**.
 
 1. Drag `Character.fbx` into the Scene.
 2. Select the character GameObject.
@@ -278,9 +314,9 @@ Use these tested starting values:
 
 Make sure the Character Controller is attached to the same GameObject as the Animator and the movement script. These values worked with the character used in this exercise; adjust them if your model has a different scale.
 
-## 15. Add Keyboard Movement
+## 15. Add Keyboard Movement — Basic Idle + Walk Version
 
-Create a C# script named `CharacterMovement.cs` and attach it to the character GameObject.
+For the basic version, use the root-level `CharacterMovement.cs` file in this repository. Create a C# script named `CharacterMovement.cs` and attach it to the character GameObject.
 
 Use this script:
 
@@ -346,6 +382,24 @@ Adjust the **Speed** value in the Character Movement component to suit your char
 
 **Important:** The script uses `GetComponent<CharacterController>()` to retrieve the Character Controller. Make sure the component is attached to the same GameObject.
 
+
+### Optional: Use the Run Version of CharacterMovement
+
+The repository also contains a separate script at `Run-Version/CharacterMovement.cs`. Use this version instead of the basic script when the lesson includes Running.
+
+1. Copy the Run version script into your Unity project's Scripts folder, keeping the file name `CharacterMovement.cs`.
+2. Do not attach the basic and Run versions together. Use only one movement script on the character.
+3. The Run script uses the `RunVersion` namespace. This allows the two examples to have the same class name without a duplicate-class conflict.
+4. In the Inspector, set Walk Speed (the script's `speed`) to `2` and Run Speed (`runSpeed`) to `4`, or adjust to suit the character.
+5. Confirm the Animator has both Bool parameters: `IsWalking` and `IsRunning`.
+6. Press Play and test:
+   - WASD = Walk
+   - Left Shift + WASD or Right Shift + WASD = Run
+   - Release Shift while moving = Walk
+   - Release all movement keys = Idle
+
+The Run script preserves the same Character Controller movement, rotation and gravity behaviour as the basic script.
+
 ## 16. Configure Unity Input Handling
 
 The script uses `Input.GetAxis()` from Unity's legacy Input Manager.
@@ -405,6 +459,10 @@ Make sure the character starts above the ground and the camera shows the charact
 - [ ] Configured both animation transitions.
 - [ ] Enabled Walking Loop Time.
 - [ ] Tested Idle and Walking animations.
+- [ ] (Optional) Imported and configured a Mixamo Running animation.
+- [ ] (Optional) Added the Running state and `IsRunning` Bool parameter.
+- [ ] (Optional) Configured all six Idle, Walking and Running transitions.
+- [ ] (Optional) Tested Shift-based running using the Run version of `CharacterMovement.cs`.
 - [ ] Disabled the character's child camera if it took over the Game view.
 - [ ] Added the ThirdPersonCamera script to Main Camera.
 - [ ] Assigned the character to the camera script's Target field.
@@ -420,7 +478,7 @@ Make sure the character starts above the ground and the camera shows the charact
 Possible next exercises:
 
 1. Improve animation speed matching to reduce foot sliding.
-2. Add Run and Jump animations.
+2. Add Jump animation.
 3. Implement camera-relative movement.
 4. Add mouse-controlled camera orbit.
 5. Integrate the character into an Industrial Digital Twin scene.
