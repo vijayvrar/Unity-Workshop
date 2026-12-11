@@ -1,8 +1,4 @@
-# Unity Workshop – Installation Guide
-
-Welcome to the Unity Workshop!
-
-Please complete the following software installation before attending the workshop.
+# Unity – Installation Guide
 
 ## 1. Install Unity Hub
 
@@ -47,7 +43,5 @@ After installation:
 - [ ] Visual Studio Community installed.
 - [ ] Unity project opens successfully.
 - [ ] C# script opens in Visual Studio.
-
-Please complete the installation before **December 18, 2026**.
 
 Happy Learning!
