@@ -6,11 +6,13 @@ namespace RunVersion
     {
         public float speed = 2f;
         public float runSpeed = 4f;
+        public float jumpHeight = 2f;
         public float gravity = -9.81f;
 
         private Animator animator;
         private CharacterController controller;
         private float verticalVelocity;
+        private bool hasJumped;
 
         void Start()
         {
@@ -39,8 +41,25 @@ namespace RunVersion
                 transform.rotation = Quaternion.LookRotation(movement);
             }
 
-            if (controller.isGrounded && verticalVelocity < 0)
+            bool isGrounded = controller.isGrounded;
+
+            if (isGrounded && verticalVelocity < 0f)
+            {
                 verticalVelocity = -2f;
+                hasJumped = false;
+            }
+
+            if (isGrounded &&
+                !hasJumped &&
+                Input.GetButtonDown("Jump"))
+            {
+                verticalVelocity = Mathf.Sqrt(
+                    jumpHeight * -2f * gravity
+                );
+
+                animator.SetTrigger("Jump");
+                hasJumped = true;
+            }
 
             verticalVelocity += gravity * Time.deltaTime;
 
