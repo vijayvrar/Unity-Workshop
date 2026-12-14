@@ -1,6 +1,6 @@
 # Unity 2D Platformer – Setup Guide
 
-This guide describes the small 2D platformer built during the VIT Unity workshop preparation.
+This guide describes a beginner-friendly 2D platformer exercise built with Unity.
 
 ## 1. Project setup
 
