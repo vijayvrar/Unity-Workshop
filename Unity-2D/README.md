@@ -1,4 +1,4 @@
-# Unity 2D Platformer – VIT Workshop
+# Unity 2D Platformer
 
 A beginner-friendly Unity 2D platformer exercise.
 
