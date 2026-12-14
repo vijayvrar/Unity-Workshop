@@ -6,7 +6,6 @@ This guide describes the small 2D platformer built during the VIT Unity workshop
 
 - Unity Editor: Unity 6.3 LTS (`6000.3.29f1`)
 - Project template: Universal 2D
-- Example project name: `VIT_Unity_Workshop`
 
 Create and save a scene named `01_2D_Basics`.
 
