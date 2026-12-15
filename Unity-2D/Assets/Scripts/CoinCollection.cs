@@ -8,7 +8,6 @@ public class CoinCollection : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("Coin Collected!");
-            ScoreManager.Instance.AddScore(10);
             Destroy(gameObject);
         }
     }
