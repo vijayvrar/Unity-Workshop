@@ -7,7 +7,7 @@ This guide describes a beginner-friendly 2D platformer exercise built with Unity
 - Unity Editor: Unity 6.3 LTS (`6000.3.29f1`)
 - Project template: Universal 2D
 
-Create and save a scene named `01_2D_Basics`.
+Create and save a scene named `SampleScene`.
 
 ## 2. Scene objects
 
@@ -200,7 +200,7 @@ Packages/
 ProjectSettings/
 ```
 
-Save the scene under `Assets/Scenes/01_2D_Basics.unity`.
+Save the scene under `Assets/Scenes/SampleScene.unity`.
 
 ## 11. GitHub notes
 
@@ -236,11 +236,11 @@ In this lesson, you will create a standalone Windows build of the 2D platformer.
 
 ### 13.2 Prepare the scene for building
 
-1. Open `Assets/Scenes/01_2D_Basics.unity`.
+1. Open `Assets/Scenes/SampleScene.unity`.
 2. Save the scene.
 3. Open **File > Build Profiles** (in some Unity versions this may be shown as **Build Settings**).
 4. In the scene list, add the open scene using **Add Open Scenes** if it is not already listed.
-5. Confirm that `01_2D_Basics` is included and enabled. If the game uses more than one scene, add each scene in the order it should load.
+5. Confirm that `SampleScene` is included and enabled. If the game uses more than one scene, add each scene in the order it should load.
 
 ### 13.3 Select the Windows platform
 
@@ -279,7 +279,7 @@ To share the game, zip the complete Windows build output folder and provide the 
 ### 13.7 Windows build checklist
 
 - [ ] Windows Build Support installed for the correct Unity Editor version.
-- [ ] `01_2D_Basics` added and enabled in the build scene list.
+- [ ] `SampleScene` added and enabled in the build scene list.
 - [ ] Windows selected as the target platform.
 - [ ] Build created in a separate output folder.
 - [ ] Complete build folder tested outside the Unity Editor.
