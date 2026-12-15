@@ -91,6 +91,107 @@ This sample uses `Rigidbody2D.linearVelocity`, supported by Unity 6.
 
 The Player needs a Collider2D and Rigidbody2D. When the Player touches a Coin, the script logs `Coin Collected!` in the Console and destroys that Coin instance.
 
+## 7.5 Add an on-screen scoring system
+
+This extension displays the player's score and awards 10 points whenever a coin is collected.
+
+### 7.5.1 Create the score UI
+
+1. In the Hierarchy, right-click an empty area and choose **UI > Canvas**. Unity also creates an EventSystem if one is not already present.
+2. Select Canvas. In the Canvas component, use **Screen Space - Overlay**.
+3. In the Canvas Scaler component, set **UI Scale Mode** to **Scale With Screen Size**.
+4. Right-click Canvas and choose **UI > Text - TextMeshPro**. If prompted, import **TMP Essentials**.
+5. Rename the text object to `ScoreText` and set its text to `Score: 0`.
+6. In Rect Transform, use the **top-left** anchor preset. Set Pos X to `30`, Pos Y to `-30`, Width to `250`, and Height to `60`.
+7. In TextMeshPro, set Font Size to approximately `36`, alignment to **Left / Middle**, and choose a readable text colour.
+
+### 7.5.2 Create ScoreManager.cs
+
+1. In `Assets/Scripts`, create a C# script named `ScoreManager`.
+2. Replace its contents with:
+
+```csharp
+using UnityEngine;
+using TMPro;
+
+public class ScoreManager : MonoBehaviour
+{
+    public static ScoreManager Instance;
+
+    public TextMeshProUGUI scoreText;
+    private int score = 0;
+
+    private void Awake()
+    {
+        Instance = this;
+        UpdateScoreText();
+    }
+
+    public void AddScore(int points)
+    {
+        score += points;
+        UpdateScoreText();
+    }
+
+    private void UpdateScoreText()
+    {
+        scoreText.text = "Score: " + score;
+    }
+}
+```
+
+3. Save the script and return to Unity. Wait for compilation to finish.
+
+### 7.5.3 Add and configure the ScoreManager GameObject
+
+1. In the Hierarchy, create an empty GameObject and rename it `ScoreManager`.
+2. Attach the `ScoreManager.cs` component.
+3. Drag the `ScoreText` object from the Hierarchy into the component's **Score Text** field in the Inspector.
+
+### 7.5.4 Update CoinCollection.cs
+
+Add the score update when the Player collects a coin. The complete script should be:
+
+```csharp
+using UnityEngine;
+
+public class CoinCollection : MonoBehaviour
+{
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        // Collect the coin only when the Player touches it.
+        if (other.CompareTag("Player"))
+        {
+            Debug.Log("Coin Collected!");
+            ScoreManager.Instance.AddScore(10);
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+The Player must have the `Player` tag, and the Coin must have a Collider2D with **Is Trigger** enabled. Make sure the scene contains one active ScoreManager GameObject and that its Score Text reference is assigned.
+
+### 7.5.5 Test the scoring system
+
+1. Save the scene and press **Play**.
+2. Confirm the score starts at `Score: 0`.
+3. Collect one coin. The score should become `Score: 10`.
+4. Collect the second coin. The score should become `Score: 20`.
+5. Collect the third coin. The score should become `Score: 30`.
+
+Each collected coin is worth 10 points. The coin is destroyed after collection, so it cannot be collected again in the same play session.
+
+### 7.5.6 Scoring checklist
+
+- [ ] Canvas created with Screen Space - Overlay.
+- [ ] TextMeshPro Essentials imported and `ScoreText` created.
+- [ ] ScoreText positioned at the top-left of the screen.
+- [ ] `ScoreManager.cs` created and attached to a ScoreManager GameObject.
+- [ ] ScoreText assigned in the ScoreManager Inspector field.
+- [ ] `CoinCollection.cs` calls `ScoreManager.Instance.AddScore(10)`.
+- [ ] Play test confirms the score increases by 10 per coin.
+
 ## 8. Create the 2D Animation Clips
 
 This section creates three simple Transform-based animation clips for the Player: `Player_Idle`, `Player_Walk` and `Player_Jump`. The clips are created in the Unity Editor using the Animation window. They are saved as animation assets and then added to an Animator Controller.
@@ -217,7 +318,7 @@ This is a beginner workshop project, not a production game.
 
 - The movement script uses `transform.Translate` for horizontal movement and Rigidbody2D velocity for jumping. For a more advanced physics-based controller, horizontal velocity can later be moved into FixedUpdate.
 - Ground detection uses a small overlap circle. Adjust the GroundCheck position and radius if detection is inconsistent.
-- The coin collection message appears in the Unity Console; there is no on-screen score UI yet.
+- The scoring system uses a single ScoreManager instance in the scene. The ScoreText reference must be assigned in the Inspector.
 - Animation clips are not automatically state-driven yet.
 - The project has not yet been configured or tested for Web publishing. Web Build Support, Web platform build settings, and hosting configuration are a separate next step.
 
