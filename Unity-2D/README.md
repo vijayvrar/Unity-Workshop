@@ -10,6 +10,7 @@ A beginner-friendly Unity 2D platformer exercise.
 - Three simple animation clips (Idle, Walk and Jump)
 - Reusable Coin Prefab
 - Trigger-based coin collection
+- Standalone Windows application build
 
 ## Software
 
@@ -67,6 +68,10 @@ By completing this exercise, learners practise:
 - Prefabs
 - Trigger events
 - Animator states and default animation
+
+## Build the Windows application
+
+Follow [Step 13 in the Setup Guide](Documentation/SETUP_GUIDE.md#13-build-and-package-the-game-as-a-windows-app) to install Windows Build Support, configure the build scene list, create a standalone Windows build, and test the complete output folder.
 
 ## Next step
 
