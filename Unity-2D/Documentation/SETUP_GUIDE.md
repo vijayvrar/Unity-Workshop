@@ -91,33 +91,94 @@ This sample uses `Rigidbody2D.linearVelocity`, supported by Unity 6.
 
 The Player needs a Collider2D and Rigidbody2D. When the Player touches a Coin, the script logs `Coin Collected!` in the Console and destroys that Coin instance.
 
-## 8. Animation clips
+## 8. Create the 2D Animation Clips
 
-The workshop exercise uses three simple clips:
+This section creates three simple Transform-based animation clips for the Player: `Player_Idle`, `Player_Walk` and `Player_Jump`. The clips are created in the Unity Editor using the Animation window. They are saved as animation assets and then added to an Animator Controller.
 
-### Player_Idle
-- Scale: `(0.8, 0.8, 1)` at 0 seconds
-- Scale: `(0.9, 0.9, 1)` at 0.5 seconds
-- Scale: `(0.8, 0.8, 1)` at 1 second
-- Enable Loop Time
+### 8.1 Prepare the Player and Animation folder
 
-### Player_Walk
-- Rotation Z: `-10` degrees at 0 seconds
-- Rotation Z: `+10` degrees at 0.25 seconds
-- Rotation Z: `-10` degrees at 0.5 seconds
-- Enable Loop Time
+1. In the Project window, open `Assets`.
+2. Create a folder named `Animations` if it does not already exist.
+3. Select the `Player` GameObject in the Hierarchy. Make sure it has a **Sprite Renderer**.
+4. Open **Window > Animation > Animation**. Keep the **Animator** window available as well; it can be opened from **Window > Animation > Animator**.
+5. With Player selected, click **Create** in the Animation window if this is the first clip. Save the clip as `Player_Idle` inside `Assets/Animations`.
 
-### Player_Jump
-- Scale: `(0.8, 0.8, 1)` at 0 seconds
-- Scale: `(0.7, 1.0, 1)` at 0.15 seconds
-- Scale: `(0.8, 0.8, 1)` at 0.3 seconds
-- Loop Time disabled
+Unity will add an **Animator** component to the Player and create an Animator Controller if one does not already exist. The first clip created is normally assigned as the default state in that controller.
 
-Unity plays the default state in the Animator Controller when the scene starts. To change the default, open Window > Animation > Animator, right-click the desired state and choose Set as Layer Default State.
+### 8.2 Create Player_Idle
 
-**Important:** These clips are separate animation demonstrations until Animator transitions and parameters are configured. They do not automatically switch between Idle, Walk and Jump merely because the clips exist.
+1. Select Player in the Hierarchy and open the Animation window.
+2. Choose the `Player_Idle` clip from the clip dropdown.
+3. Make sure the Animation window's red **Record** button is enabled.
+4. At time `0:00`, set the Player Transform **Scale** to `(0.8, 0.8, 1)`.
+5. Move the Animation timeline to `0:30` (0.5 seconds at 60 samples per second) and set Scale to `(0.9, 0.9, 1)`.
+6. Move the timeline to `1:00` (1 second) and set Scale back to `(0.8, 0.8, 1)`.
+7. Disable Record and press Play in the Animation window to preview the breathing/pulsing effect.
+8. Select the `Player_Idle` clip asset in the Project window. In the Inspector, enable **Loop Time** and click **Apply** if shown.
+
+Unity records keyframes for the Transform Scale property at the selected times. If the timeline frame rate differs, use the time ruler to place keys at 0, 0.5 and 1 second rather than relying on frame numbers.
+
+### 8.3 Create Player_Walk
+
+1. Select Player and open the Animation window.
+2. Open the clip dropdown and choose **Create New Clip** (or **Create** if the window prompts you to create a clip).
+3. Save the new clip as `Player_Walk` in `Assets/Animations`.
+4. Enable the red **Record** button.
+5. At time `0:00`, set Transform **Rotation Z** to `-10` degrees.
+6. At time `0:15` (0.25 seconds at 60 samples per second), set Rotation Z to `+10` degrees.
+7. At time `0:30` (0.5 seconds), set Rotation Z back to `-10` degrees.
+8. Disable Record and preview the clip.
+9. Select the `Player_Walk` clip asset and enable **Loop Time** in the Inspector.
+
+This creates a simple side-to-side rocking motion. It is a basic demonstration of keyframing, not a full sprite-frame walk cycle.
+
+### 8.4 Create Player_Jump
+
+1. Select Player and open the Animation window.
+2. Create a new clip and save it as `Player_Jump` in `Assets/Animations`.
+3. Enable the red **Record** button.
+4. At time `0:00`, set Transform **Scale** to `(0.8, 0.8, 1)`.
+5. At time `0:15` (0.15 seconds), set Scale to `(0.7, 1.0, 1)`.
+6. At time `0:30` (0.3 seconds), set Scale back to `(0.8, 0.8, 1)`.
+7. Disable Record and preview the clip.
+8. Select the `Player_Jump` clip asset and make sure **Loop Time** is disabled.
+
+This clip creates a short squash/stretch effect. It does not move the Player upward; the actual jump movement is handled by `PlayerMovement.cs` and the Rigidbody2D.
+
+### 8.5 Create and configure the Animator Controller
+
+1. Select Player and locate its **Animator** component in the Inspector.
+2. If the **Controller** field is empty, create an Animator Controller in `Assets/Animations` (Project window: right-click > Create > Animator Controller), then assign it to the Player's Animator component.
+3. Open **Window > Animation > Animator**.
+4. Drag `Player_Idle`, `Player_Walk` and `Player_Jump` from `Assets/Animations` into the Animator graph. Unity creates one state for each clip.
+5. Right-click `Player_Idle` and choose **Set as Layer Default State**. The default state is shown in orange.
+6. Save the scene and Animator Controller.
+
+At this stage, all three clips exist as Animator states, but the current `PlayerMovement.cs` script does not set Animator parameters or trigger state changes. The Animator therefore remains in its default state unless you manually preview or select another state.
+
+### 8.6 Optional: Add simple state transitions
+
+If you want to demonstrate transitions in the Animator window, you can create them manually, but automatic switching requires additional script logic and Animator parameters. Do not claim that the current movement script automatically switches between Idle, Walk and Jump.
+
+For a fully integrated animation controller, a later version of the project would need to:
+- Add a Boolean parameter such as `IsMoving` and a Trigger such as `Jump`.
+- Update `PlayerMovement.cs` to set those parameters when the player moves or jumps.
+- Configure transitions between Idle, Walk and Jump using those parameters.
+
+These code and Animator changes are outside the current starter script. Keep the three clip-creation steps separate unless you decide to extend the project.
+
+### 8.7 Animation checklist
+
+- [ ] `Player_Idle` created and Loop Time enabled.
+- [ ] `Player_Walk` created and Loop Time enabled.
+- [ ] `Player_Jump` created and Loop Time disabled.
+- [ ] All three clips are visible as states in the Animator Controller.
+- [ ] `Player_Idle` is the default state.
+- [ ] The scene and Animator Controller are saved.
 
 ## 9. Game view resolution
+
+For a clearer preview, select `Full HD (1920x1080)` in the Game view resolution dropdown. The Game view Scale slider controls how large the preview appears inside the Editor; it does not change the game's actual build resolution.
 
 For a clearer preview, select `Full HD (1920x1080)` in the Game view resolution dropdown. The Game view Scale slider controls how large the preview appears inside the Editor; it does not change the game's actual build resolution.
 
