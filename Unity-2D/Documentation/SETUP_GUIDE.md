@@ -220,3 +220,68 @@ This is a beginner workshop project, not a production game.
 - The coin collection message appears in the Unity Console; there is no on-screen score UI yet.
 - Animation clips are not automatically state-driven yet.
 - The project has not yet been configured or tested for Web publishing. Web Build Support, Web platform build settings, and hosting configuration are a separate next step.
+
+## 13. Build and Package the Game as a Windows App
+
+In this lesson, you will create a standalone Windows build of the 2D platformer. The build can be run on a compatible Windows computer without opening the Unity Editor.
+
+### 13.1 Install Windows Build Support
+
+1. Close the Unity Editor.
+2. Open **Unity Hub** and go to **Installs**.
+3. Find the Unity Editor version used by this project and open its options menu.
+4. Choose **Add modules**.
+5. Install **Windows Build Support (IL2CPP)** or the Windows build support module offered for your Unity installation. Include the Windows SDK and Visual Studio components if Unity Hub offers them and they are not already installed.
+6. Reopen the project in the same Unity Editor version.
+
+### 13.2 Prepare the scene for building
+
+1. Open `Assets/Scenes/01_2D_Basics.unity`.
+2. Save the scene.
+3. Open **File > Build Profiles** (in some Unity versions this may be shown as **Build Settings**).
+4. In the scene list, add the open scene using **Add Open Scenes** if it is not already listed.
+5. Confirm that `01_2D_Basics` is included and enabled. If the game uses more than one scene, add each scene in the order it should load.
+
+### 13.3 Select the Windows platform
+
+1. In Build Profiles, select **Windows** as the target platform.
+2. Choose the target architecture available for your intended audience, typically **Intel 64-bit (x86_64)** for modern Windows PCs.
+3. If Windows is not the active platform, select **Switch Platform** and wait for Unity to finish importing and switching.
+4. Check the Player settings if you want to set a product name, company name, icon or screen resolution for the standalone app.
+
+### 13.4 Build the Windows app
+
+1. Click **Build** (not Build And Run, for the first build).
+2. Create a separate output folder outside the Unity project's `Assets` folder, for example `Builds/Windows`.
+3. Choose a clear executable name, such as `Unity2DPlatformer.exe`, and start the build.
+4. Wait for Unity to finish. Check the Console for build errors.
+
+The output folder will contain the `.exe` file and supporting data folders/files. Keep the entire output folder structure together. Do not send or copy only the `.exe` file.
+
+### 13.5 Test the standalone Windows app
+
+1. Open the output folder in File Explorer.
+2. Double-click `Unity2DPlatformer.exe`.
+3. Confirm that the game opens and the correct scene loads.
+4. Test left/right movement, jumping, ground collision and coin collection.
+5. Close the game and repeat the test after copying the complete build folder to another location on the same PC.
+
+To share the game, zip the complete Windows build output folder and provide the ZIP file. Tell learners that the build is for Windows and that they should extract the ZIP before running the `.exe`.
+
+### 13.6 Troubleshooting
+
+- **Windows platform is unavailable:** Return to Unity Hub and install the Windows Build Support module for the exact Unity Editor version used by the project.
+- **The scene does not appear in the build:** Add the scene to the Scenes list in Build Profiles / Build Settings and make sure it is enabled.
+- **The game opens but controls do not work:** Check that Active Input Handling is set to **Both**, as described in Step 5, then rebuild.
+- **The app fails when moved to another folder:** Make sure the `.exe` and all accompanying build files and folders were copied together.
+- **Build errors appear:** Read the first relevant error in the Console, fix it, and build again. Warnings do not always prevent a build, but errors usually do.
+
+### 13.7 Windows build checklist
+
+- [ ] Windows Build Support installed for the correct Unity Editor version.
+- [ ] `01_2D_Basics` added and enabled in the build scene list.
+- [ ] Windows selected as the target platform.
+- [ ] Build created in a separate output folder.
+- [ ] Complete build folder tested outside the Unity Editor.
+- [ ] ZIP contains the entire build output, not just the `.exe`.
+
