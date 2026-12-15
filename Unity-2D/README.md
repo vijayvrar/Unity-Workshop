@@ -23,7 +23,7 @@ A beginner-friendly Unity 2D platformer exercise.
 1. Create a new project using the **Universal 2D** template.
 2. Copy the `Assets/Scripts` folder from this repository into your Unity project's `Assets` folder.
 3. Follow [Documentation/SETUP_GUIDE.md](Documentation/SETUP_GUIDE.md) to create the scene and configure components.
-4. Open the `01_2D_Basics` scene and press Play.
+4. Open the `SampleScene` scene and press Play.
 
 ## Controls
 
