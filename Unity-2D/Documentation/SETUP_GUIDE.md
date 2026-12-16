@@ -192,6 +192,50 @@ Each collected coin is worth 10 points. The coin is destroyed after collection, 
 - [ ] `CoinCollection.cs` calls `ScoreManager.Instance.AddScore(10)`.
 - [ ] Play test confirms the score increases by 10 per coin.
 
+
+## 7.6 Add a coin collection sound effect
+
+This optional extension keeps the original `CoinCollection.cs` script unchanged. Use the separate `CoinCollectionWithSound.cs` script when you want the coin to play a sound as it is collected.
+
+1. Import a short coin sound effect (`.wav` or `.mp3`) into your project. For example, create `Assets/Audio` and place the audio file there.
+2. In `Assets/Scripts`, create a C# script named `CoinCollectionWithSound`.
+3. Replace its contents with:
+
+```csharp
+using UnityEngine;
+
+public class CoinCollectionWithSound : MonoBehaviour
+{
+    public AudioClip coinSound;
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        // Collect the coin only when the Player touches it.
+        if (other.CompareTag("Player"))
+        {
+            ScoreManager.Instance.AddScore(10);
+
+            if (coinSound != null)
+            {
+                AudioSource.PlayClipAtPoint(coinSound, transform.position);
+            }
+            else
+            {
+                Debug.LogWarning("Coin collection sound is not assigned.", this);
+            }
+
+            Destroy(gameObject);
+        }
+    }
+}
+```
+
+4. Select the Coin Prefab and replace the `CoinCollection` component with `CoinCollectionWithSound`. Do not leave both collection scripts attached to the same coin.
+5. Drag the imported audio clip into the **Coin Sound** field on the `CoinCollectionWithSound` component.
+6. Apply the Prefab changes, save the scene and press Play.
+7. Collect a coin. The score should increase by 10, the coin should disappear, and its sound should play.
+
+The script uses `AudioSource.PlayClipAtPoint`, so you do not need to add an AudioSource component to the Coin. If no clip is assigned, the coin still scores and is collected, and Unity displays a warning in the Console.
 ## 8. Create the 2D Animation Clips
 
 This section creates three simple Transform-based animation clips for the Player: `Player_Idle`, `Player_Walk` and `Player_Jump`. The clips are created in the Unity Editor using the Animation window. They are saved as animation assets and then added to an Animator Controller.
