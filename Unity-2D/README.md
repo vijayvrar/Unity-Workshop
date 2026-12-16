@@ -10,7 +10,6 @@ A beginner-friendly Unity 2D platformer exercise.
 - Three simple animation clips (Idle, Walk and Jump)
 - Reusable Coin Prefab
 - Trigger-based coin collection
-- Optional coin collection sound effect
 - On-screen score UI with 10 points per coin
 - Standalone Windows application build
 
@@ -42,7 +41,6 @@ Assets/
   Scripts/
     PlayerMovement.cs
     CoinCollection.cs
-    CoinCollectionWithSound.cs
 Documentation/
   SETUP_GUIDE.md
 .gitignore
