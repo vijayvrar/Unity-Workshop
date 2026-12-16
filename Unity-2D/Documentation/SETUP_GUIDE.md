@@ -195,16 +195,16 @@ Each collected coin is worth 10 points. The coin is destroyed after collection, 
 
 ## 7.6 Add a coin collection sound effect
 
-This optional extension keeps the original `CoinCollection.cs` script unchanged. Use the separate `CoinCollectionWithSound.cs` script when you want the coin to play a sound as it is collected.
+This extension adds a sound effect to the existing coin collection and scoring script. Update `CoinCollection.cs` directly; you do not need to create another script.
 
 1. Import a short coin sound effect (`.wav` or `.mp3`) into your project. For example, create `Assets/Audio` and place the audio file there.
-2. In `Assets/Scripts`, create a C# script named `CoinCollectionWithSound`.
-3. Replace its contents with:
+2. Open `Assets/Scripts/CoinCollection.cs`.
+3. Replace the script contents with:
 
 ```csharp
 using UnityEngine;
 
-public class CoinCollectionWithSound : MonoBehaviour
+public class CoinCollection : MonoBehaviour
 {
     public AudioClip coinSound;
 
@@ -230,12 +230,13 @@ public class CoinCollectionWithSound : MonoBehaviour
 }
 ```
 
-4. Select the Coin Prefab and replace the `CoinCollection` component with `CoinCollectionWithSound`. Do not leave both collection scripts attached to the same coin.
-5. Drag the imported audio clip into the **Coin Sound** field on the `CoinCollectionWithSound` component.
+4. Save the script and return to Unity. Wait for compilation to finish.
+5. Select the Coin Prefab and assign your imported audio clip to the **Coin Sound** field on its `CoinCollection` component.
 6. Apply the Prefab changes, save the scene and press Play.
 7. Collect a coin. The score should increase by 10, the coin should disappear, and its sound should play.
 
 The script uses `AudioSource.PlayClipAtPoint`, so you do not need to add an AudioSource component to the Coin. If no clip is assigned, the coin still scores and is collected, and Unity displays a warning in the Console.
+
 ## 8. Create the 2D Animation Clips
 
 This section creates three simple Transform-based animation clips for the Player: `Player_Idle`, `Player_Walk` and `Player_Jump`. The clips are created in the Unity Editor using the Animation window. They are saved as animation assets and then added to an Animator Controller.
