@@ -431,3 +431,66 @@ To share the game, zip the complete Windows build output folder and provide the 
 - [ ] Complete build folder tested outside the Unity Editor.
 - [ ] ZIP contains the entire build output, not just the `.exe`.
 
+## 14. Add Background, Platforms and Game Sprites
+
+This final visual-polish step replaces the simple placeholder shapes with the cartoon background and game sprites. Work in a copy of the completed scene so the original scene remains available as a reference.
+
+### 14.1 Prepare the scene
+
+1. Duplicate the completed scene in the Project window and rename the copy (for example, `BackgroundSprites_Lesson`).
+2. Open the duplicated scene and save it.
+3. Keep the Player, GroundCheck, Canvas, ScoreManager, EventSystem, colliders and gameplay scripts. These are needed for the game to continue working.
+4. If you want to demonstrate adding the visuals from scratch, temporarily remove or disable only the visual background and placeholder sprites. Do not remove the gameplay components.
+
+### 14.2 Add the background image
+
+1. Import the background image into the project's `Assets/Sprites/Background` folder.
+2. Select the image and set **Texture Type** to `Sprite (2D and UI)` and **Sprite Mode** to `Single`, then click **Apply**.
+3. Drag the background sprite into the scene to create a GameObject.
+4. Position and scale it so it fills the camera view.
+5. Set its Sprite Renderer **Order in Layer** to a value behind the other scenery (for example, `-10`).
+6. Check the Game view to make sure the background fills the screen.
+
+### 14.3 Slice and add platform sprites
+
+1. Import the platform spritesheet into `Assets/Sprites/Platforms`.
+2. Select the spritesheet and set **Sprite Mode** to `Multiple`, then click **Apply`.
+3. Open **Sprite Editor**. Choose **Slice > Automatic**, keep the pivot at **Center**, click **Slice**, and then **Apply**.
+4. Expand the spritesheet in the Project window and identify the platform pieces you want to use.
+5. Assign the selected platform sprites to the existing platform GameObjects, or create new GameObjects as needed.
+6. Keep or add a suitable **BoxCollider2D** to each solid platform. Confirm the objects are assigned to the `Ground` layer so Player ground detection continues to work.
+7. Adjust each platform's position and scale, then test landing in Play mode.
+
+### 14.4 Update the ground and obstacle visuals
+
+1. Assign the ground sprite to the existing Ground GameObject and adjust its position and scale to cover the bottom of the camera view.
+2. Assign a suitable obstacle sprite to the existing Obstacle GameObject.
+3. Keep the existing colliders and `Ground` layer assignments. Adjust collider size only if it no longer matches the visible sprite.
+4. Test that the Player can stand on the ground and collide with the obstacle.
+
+### 14.5 Add coin sprites
+
+1. Import the coin spritesheet and set **Sprite Mode** to `Multiple`.
+2. Open **Sprite Editor** and use **Slice > Automatic** with **Pivot: Center**. Click **Slice** and **Apply**.
+3. Expand the spritesheet in the Project window and choose an individual coin sprite.
+4. Assign it to the existing Coin Prefab's Sprite Renderer.
+5. Keep the coin's **CircleCollider2D** with **Is Trigger** enabled and retain the `CoinCollection.cs` component and its sound assignment.
+6. Apply the Prefab changes and check that collecting a coin still updates the score and plays the sound.
+
+### 14.6 Update the Player visual
+
+1. Assign the glossy blue-cyan gradient orb sprite to the Player's Sprite Renderer.
+2. Keep the Player tag, Rigidbody2D, CircleCollider2D and PlayerMovement component.
+3. Adjust the Player's visual scale and collider radius so the collider fits the orb.
+4. Select the GroundCheck child and position it just below the bottom edge of the orb. Test that landing and jumping both work on the ground and platforms.
+5. If an Animator component is not needed for the orb, disable it so it does not override the Player's visual or scale.
+
+### 14.7 Final visual and gameplay test
+
+1. Save the duplicated scene.
+2. Press Play and test left/right movement and jumping.
+3. Land on each platform and confirm the Player does not sink into or appear hidden behind it.
+4. Collect coins and confirm the score increases and the collection sound plays.
+5. Confirm the background is behind all platforms, coins, the obstacle and the Player.
+
+**Important:** Keep the original scene unchanged as a backup. The new scene is the version with the completed background and game sprites.
